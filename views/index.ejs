@@ -1,0 +1,31 @@
+<section class="card">
+    <h2>ส่งข้อความด้วยบอท</h2>
+
+    <% if (sent) { %>
+        <div class="alert success">ส่งข้อความแล้ว 🎉</div>
+        <% } %>
+
+            <form action="/send" method="post">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                <label>เลือกห้อง</label>
+                <select name="channelId" required>
+                    <% channels.forEach(ch=> { %>
+                        <option value="<%= ch.id %>">#<%= ch.name %>
+                        </option>
+                        <% }) %>
+                </select>
+
+                <label>ข้อความ</label>
+                <textarea name="message" rows="8" placeholder="พิมพ์ข้อความที่ต้องการส่ง..." required></textarea>
+
+                <div class="muted">
+                    เข้าสู่ระบบเป็น:
+                    <strong>
+                        <%= user.username %>#<%= user.discriminator || '0000' %>
+                    </strong>
+                </div>
+
+                <button style="margin-top: 20px;" class="btn primary" type="submit">ส่งข้อความ</button>
+            </form>
+</section>
